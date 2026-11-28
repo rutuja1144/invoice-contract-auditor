@@ -1,0 +1,136 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autonomous Invoice & Contract Auditor</title>
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; background: #f4f7f6; color: #333; margin: 0; padding: 20px; }
+        .container { max-width: 1100px; margin: 0 auto; background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        h1 { color: #1a365d; margin-bottom: 5px; }
+        p.subtitle { color: #666; margin-top: 0; margin-bottom: 22px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; background: #f8fafc; padding: 15px; border: 1px solid #e2e8f0; border-radius: 8px; }
+        .upload-box { background: #eff6ff; border: 1px dashed #3b82f6; padding: 15px; border-radius: 8px; margin-bottom: 18px; }
+        label { font-weight: 600; display: block; margin-bottom: 6px; font-size: 13px; }
+        input[type="text"], input[type="number"], input[type="file"] { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px; background: #fff; }
+        textarea { width: 100%; height: 340px; font-family: monospace; font-size: 13px; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
+        .ocr-box { height: 120px; margin-top: 12px; background: #f8fafc; }
+        button { background: #2563eb; color: white; border: none; padding: 12px 24px; font-size: 16px; font-weight: 600; border-radius: 6px; cursor: pointer; margin-top: 18px; width: 100%; }
+        button:hover { background: #1d4ed8; }
+        .results { margin-top: 30px; }
+        .card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 15px; margin-bottom: 15px; background: #f8fafc; }
+        .badge { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; color: white; }
+        .AUTO_APPROVE { background: #16a34a; }
+        .HUMAN_REVIEW { background: #d97706; }
+        .QUARANTINE { background: #dc2626; }
+        .info { background: #e0f2fe; color: #075985; padding: 12px 15px; border-radius: 6px; margin-top: 15px; font-size: 14px; }
+        .error { background: #fee2e2; color: #b91c1c; padding: 15px; border-radius: 6px; margin-top: 20px; }
+        ul { margin: 8px 0 0 20px; color: #b91c1c; }
+        @media (max-width: 768px) { .grid, .form-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Autonomous Invoice & Contract Auditor</h1>
+        <p class="subtitle">Upload an invoice image or fill invoice details and contract rules to run real-time financial auditing.</p>
+
+        <form method="POST" enctype="multipart/form-data">
+            <div class="upload-box">
+                <label for="invoice_image">Upload Invoice Image (PNG, JPG, JPEG, WEBP — Optional)</label>
+                <input type="file" id="invoice_image" name="invoice_image" accept="image/png,image/jpeg,image/jpg,image/webp">
+                {% if extracted_text %}
+                    <label for="extracted_text" style="margin-top: 12px;">Extracted OCR Text from Image</label>
+                    <textarea id="extracted_text" name="extracted_text" class="ocr-box" readonly>{{ extracted_text }}</textarea>
+                {% endif %}
+            </div>
+
+            <div class="grid">
+                <div>
+                    <label for="contracts_json">Contract Rules (JSON)</label>
+                    <textarea id="contracts_json" name="contracts_json">{{ contracts_text }}</textarea>
+                </div>
+
+                <div>
+                    <label>Invoice Details (Easy Form)</label>
+                    <div class="form-grid">
+                        <div>
+                            <label for="invoice_number">Invoice Number</label>
+                            <input type="text" id="invoice_number" name="invoice_number" value="{{ form_data.invoice_number }}" required>
+                        </div>
+                        <div>
+                            <label for="vendor_id">Vendor ID</label>
+                            <input type="text" id="vendor_id" name="vendor_id" value="{{ form_data.vendor_id }}" required>
+                        </div>
+                        <div>
+                            <label for="vendor_name">Vendor Name</label>
+                            <input type="text" id="vendor_name" name="vendor_name" value="{{ form_data.vendor_name }}" required>
+                        </div>
+                        <div>
+                            <label for="po_number">PO Number</label>
+                            <input type="text" id="po_number" name="po_number" value="{{ form_data.po_number }}" required>
+                        </div>
+                        <div>
+                            <label for="invoice_date">Invoice Date</label>
+                            <input type="text" id="invoice_date" name="invoice_date" value="{{ form_data.invoice_date }}" required>
+                        </div>
+                        <div>
+                            <label for="sku">Item SKU</label>
+                            <input type="text" id="sku" name="sku" value="{{ form_data.sku }}" required>
+                        </div>
+                        <div>
+                            <label for="description">Description</label>
+                            <input type="text" id="description" name="description" value="{{ form_data.description }}" required>
+                        </div>
+                        <div>
+                            <label for="quantity">Quantity</label>
+                            <input type="number" step="any" id="quantity" name="quantity" value="{{ form_data.quantity }}" required>
+                        </div>
+                        <div>
+                            <label for="unit_price">Unit Price (₹)</label>
+                            <input type="number" step="any" id="unit_price" name="unit_price" value="{{ form_data.unit_price }}" required>
+                        </div>
+                        <div>
+                            <label for="tax">Tax (₹)</label>
+                            <input type="number" step="any" id="tax" name="tax" value="{{ form_data.tax }}" required>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit">Run Audit Engine</button>
+        </form>
+
+        {% if uploaded_filename %}
+            <div class="info"><strong>Uploaded Image:</strong> {{ uploaded_filename }}</div>
+        {% endif %}
+
+        {% if error %}
+            <div class="error"><strong>Error:</strong> {{ error }}</div>
+        {% endif %}
+
+        {% if reports %}
+            <div class="results">
+                <h2>Audit Results ({{ reports|length }} Invoice Processed)</h2>
+                {% for report in reports %}
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <strong>Invoice: {{ report.invoice_number }} ({{ report.vendor_id }})</strong>
+                            <span class="badge {{ report.decision.value }}">{{ report.decision.value }}</span>
+                        </div>
+                        <p style="margin: 10px 0 5px 0;"><strong>Overbilled Amount:</strong> ₹{{ report.overbilled_amount }}</p>
+                        <p style="margin: 0;"><strong>Summary:</strong> {{ report.summary }}</p>
+                        {% if report.flags %}
+                            <ul>
+                                {% for flag in report.flags %}
+                                    <li>{{ flag }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
