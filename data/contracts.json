@@ -1,0 +1,15 @@
+{
+  "VEND-001": {
+    "vendor_name": "Apex Office Supplies",
+    "items": {
+      "SKU-101": {
+        "max_price": 550.0,
+        "max_qty": 10
+      },
+      "SKU-102": {
+        "max_price": 1200.0,
+        "max_qty": 5
+      }
+    }
+  }
+}

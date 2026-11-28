@@ -1,0 +1,78 @@
+[
+  {
+    "invoice_number": "INV-1001",
+    "vendor_id": "VEND-001",
+    "vendor_name": "Apex Office Supplies",
+    "invoice_date": "2026-11-10",
+    "po_number": "PO-501",
+    "line_items": [
+      {
+        "sku": "SKU-101",
+        "description": "Ergonomic Chair",
+        "quantity": 2,
+        "unit_price": 500.0,
+        "line_total": 1000.0
+      }
+    ],
+    "subtotal": 1000.0,
+    "tax": 180.0,
+    "total": 1180.0
+  },
+  {
+    "invoice_number": "INV-1002",
+    "vendor_id": "VEND-001",
+    "vendor_name": "Apex Office Supplies",
+    "invoice_date": "2026-11-12",
+    "po_number": "PO-502",
+    "line_items": [
+      {
+        "sku": "SKU-101",
+        "description": "Ergonomic Chair",
+        "quantity": 3,
+        "unit_price": 650.0,
+        "line_total": 1950.0
+      }
+    ],
+    "subtotal": 1950.0,
+    "tax": 351.0,
+    "total": 2301.0
+  },
+  {
+    "invoice_number": "INV-1003",
+    "vendor_id": "VEND-001",
+    "vendor_name": "Apex Office Supplies",
+    "invoice_date": "2026-11-14",
+    "po_number": "PO-503",
+    "line_items": [
+      {
+        "sku": "SKU-102",
+        "description": "Standing Desk",
+        "quantity": 2,
+        "unit_price": 1200.0,
+        "line_total": 2600.0
+      }
+    ],
+    "subtotal": 2600.0,
+    "tax": 468.0,
+    "total": 3068.0
+  },
+  {
+    "invoice_number": "INV-1001",
+    "vendor_id": "VEND-001",
+    "vendor_name": "Apex Office Supplies",
+    "invoice_date": "2026-11-10",
+    "po_number": "PO-501",
+    "line_items": [
+      {
+        "sku": "SKU-101",
+        "description": "Ergonomic Chair",
+        "quantity": 2,
+        "unit_price": 500.0,
+        "line_total": 1000.0
+      }
+    ],
+    "subtotal": 1000.0,
+    "tax": 180.0,
+    "total": 1180.0
+  }
+]
